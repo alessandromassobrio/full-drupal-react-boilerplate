@@ -28,23 +28,24 @@ const NodeList = () => {
 
   return (
     <Fragment>
-      {nodes.map(item => (
-        <div key={item.uuid[0].value} className="row">
-          <div className="col xl4 l4 m6 s12">
-            <div
-              className="card text-center"
-              style={{ padding: "1px 15px 15px" }}
-            >
-              {/* Image here */}
-              <h3>{item.title[0].value}</h3>
+      <div className="row">
+        {nodes.map(item => (
+          <div key={item.uuid[0].value} className="col l12">
+            <h4>{item.title[0].value}</h4>
+              {item.field_image[0] && !!item.field_image[0] && (
+                <img
+                  src={item.field_image[0].url}
+                  alt={item.field_image[0].alt}
+                />
+              )}
               <p dangerouslySetInnerHTML={{ __html: item.body[0].value }} />
               <small>
                 <b>Type:</b> {item.type[0].target_id}
               </small>
+              <hr style={{border: "0", borderTop: "1px solid #efefef"}} />
             </div>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </Fragment>
   );
 };
