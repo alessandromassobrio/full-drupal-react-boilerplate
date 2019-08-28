@@ -28,24 +28,40 @@ const NodeList = () => {
 
   return (
     <Fragment>
-      <div className="row">
-        {nodes.map(item => (
-          <div key={item.uuid[0].value} className="col l12">
-            <h4>{item.title[0].value}</h4>
-              {item.field_image[0] && !!item.field_image[0] && (
-                <img
-                  src={item.field_image[0].url}
-                  alt={item.field_image[0].alt}
-                />
-              )}
-              <p dangerouslySetInnerHTML={{ __html: item.body[0].value }} />
-              <small>
-                <b>Type:</b> {item.type[0].target_id}
-              </small>
-              <hr style={{border: "0", borderTop: "1px solid #efefef"}} />
-            </div>
-        ))}
-      </div>
+      {nodes.map(node => {
+        return (
+          <div key={node.nid[0].value}>
+            <Fragment>
+              {node.field_image.map(imgValue => (
+                <div key={imgValue.target_uuid}>
+                  <img src={imgValue.url} />
+                </div>
+              ))}
+            </Fragment>
+            <Fragment>
+              {node.title.map(titleValue => (
+                <div key={titleValue.value}>
+                  <h3>{titleValue.value}</h3>
+                </div>
+              ))}
+            </Fragment>
+            <Fragment>
+              {node.body.map(bodyValue => (
+                <div key={bodyValue.value}>
+                  <p dangerouslySetInnerHTML={{__html: bodyValue.value}} />
+                </div>
+              ))}
+            </Fragment>
+            <Fragment>
+              {node.nid.map(nidValue => (
+                <div key={nidValue.value}>
+                  <p>Nid: {nidValue.value}</p>
+                </div>
+              ))}
+            </Fragment>
+          </div>
+        );
+      })}
     </Fragment>
   );
 };

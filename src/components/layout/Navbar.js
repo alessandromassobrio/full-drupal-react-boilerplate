@@ -15,15 +15,15 @@ const Navbar = () => {
           </Link>
           <ul className="right hide-on-med-and-down">
             <li>
-              <a href={`${BASEURL}user`} target="_blank">Login</a>
+              <a href={`${BASEURL}user`} target="_blank" rel="noopener noreferrer">Login</a>
             </li>
           </ul>
           <ul id="nav-mobile" className="sidenav">
             <li>
-              <a href="/">Login</a>
+              <a href={`${BASEURL}user`} target="_blank" rel="noopener noreferrer">Login</a>
             </li>
           </ul>
-          <a href="#" data-target="nav-mobile" className="sidenav-trigger">
+          <a href="/" data-target="nav-mobile" className="sidenav-trigger">
             <span style={{ fontSize: "30px" }}>☰</span>
           </a>
         </div>

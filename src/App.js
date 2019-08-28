@@ -26,7 +26,7 @@ const App = ({ title }) => {
 };
 
 App.defaultProps = {
-  title: "A fully decoupled Drupal 8 boilerplate"
+  title: "A fully decoupled Drupal 8 + React boilerplate"
 };
 
 App.propTypes = {

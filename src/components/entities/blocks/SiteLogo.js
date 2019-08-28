@@ -7,9 +7,9 @@ import axios from "axios";
 import config from "../../../config";
 
 const BASEURL = `${config.baseurl}`;
-const BLOCK = "block";
-const ID = 1;
-const ENDPOINT = `${BASEURL}${BLOCK}/${ID}?_format=json`;
+const ENTITY = "block";
+const ID = 2;
+const ENDPOINT = `${BASEURL}${ENTITY}/${ID}?_format=json`;
 const BARTIK = `${BASEURL}/core/themes/bartik/logo.svg`;
 
 const SiteLogo = () => {
@@ -26,7 +26,6 @@ const SiteLogo = () => {
     });
 
     setLogo(rsp.data);
-    console.log(rsp.data);
   };
 
   return (
